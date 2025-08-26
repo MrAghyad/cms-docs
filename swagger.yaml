@@ -376,9 +376,7 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              additionalProperties: true
-              title: Payload
+              "$ref": "#/components/schemas/ContentCreate"
       responses:
         '201':
           description: Content created.
@@ -1150,109 +1148,14 @@ components:
       required:
       - role
       title: AssignRoleIn
-    ContentMediaCreate:
-      properties:
-        media_type:
-          type: string
-          enum:
-          - audio
-          - video
-          title: Media Type
-        source:
-          type: string
-          enum:
-          - upload
-          - external
-          title: Source
-        media_file:
-          anyOf:
-          - type: string
-          - type: 'null'
-          title: Media File
-        external_url:
-          anyOf:
-          - type: string
-            maxLength: 2083
-            minLength: 1
-            format: uri
-          - type: 'null'
-          title: External Url
-        media_provider:
-          type: string
-          enum:
-          - team
-          - youtube
-          title: Media Provider
-          default: team
-      type: object
-      required:
-      - media_type
-      - source
-      title: ContentMediaCreate
-    ContentMediaOut:
-      properties:
-        media_type:
-          type: string
-          enum:
-          - audio
-          - video
-          title: Media Type
-        source:
-          type: string
-          enum:
-          - upload
-          - external
-          title: Source
-        media_file:
-          anyOf:
-          - type: string
-          - type: 'null'
-          title: Media File
-        external_url:
-          anyOf:
-          - type: string
-            maxLength: 2083
-            minLength: 1
-            format: uri
-          - type: 'null'
-          title: External Url
-        media_provider:
-          type: string
-          enum:
-          - team
-          - youtube
-          title: Media Provider
-          default: team
-        id:
-          type: string
-          format: uuid
-          title: Id
-        created_at:
-          type: string
-          format: date-time
-          title: Created At
-        updated_at:
-          type: string
-          format: date-time
-          title: Updated At
-      type: object
-      required:
-      - media_type
-      - source
-      - id
-      - created_at
-      - updated_at
-      title: ContentMediaOut
-    ContentMediaUpdate:
-      properties: {}
-      type: object
-      title: ContentMediaUpdate
-    ContentOut:
+    ContentCreate:
       properties:
         title:
-          type: string
-          maxLength: 255
-          minLength: 1
+          anyOf:
+          - type: string
+            maxLength: 255
+            minLength: 1
+          - type: 'null'
           title: Title
         description:
           anyOf:
@@ -1278,17 +1181,223 @@ components:
           - type: 'null'
           title: Publication Date
         status:
-          type: string
-          enum:
-          - draft
-          - ready
-          - published
+          anyOf:
+          - type: string
+            enum:
+            - draft
+            - ready
+            - published
+          - type: 'null'
           title: Status
           default: draft
         categories:
-          items:
-            type: string
-          type: array
+          anyOf:
+          - items:
+              type: string
+            type: array
+          - type: 'null'
+          title: Categories
+          default: []
+      type: object
+      title: ContentCreate
+    ContentMediaCreate:
+      properties:
+        media_type:
+          anyOf:
+          - type: string
+            enum:
+            - audio
+            - video
+          - type: 'null'
+          title: Media Type
+          default: audio
+        source:
+          anyOf:
+          - type: string
+            enum:
+            - upload
+            - external
+          - type: 'null'
+          title: Source
+          default: upload
+        media_file:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Media File
+        external_url:
+          anyOf:
+          - type: string
+            maxLength: 2083
+            minLength: 1
+            format: uri
+          - type: 'null'
+          title: External Url
+        media_provider:
+          anyOf:
+          - type: string
+            enum:
+            - team
+            - youtube
+          - type: 'null'
+          title: Media Provider
+          default: team
+      type: object
+      title: ContentMediaCreate
+    ContentMediaOut:
+      properties:
+        media_type:
+          anyOf:
+          - type: string
+            enum:
+            - audio
+            - video
+          - type: 'null'
+          title: Media Type
+          default: audio
+        source:
+          anyOf:
+          - type: string
+            enum:
+            - upload
+            - external
+          - type: 'null'
+          title: Source
+          default: upload
+        media_file:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Media File
+        external_url:
+          anyOf:
+          - type: string
+            maxLength: 2083
+            minLength: 1
+            format: uri
+          - type: 'null'
+          title: External Url
+        media_provider:
+          anyOf:
+          - type: string
+            enum:
+            - team
+            - youtube
+          - type: 'null'
+          title: Media Provider
+          default: team
+        id:
+          type: string
+          format: uuid
+          title: Id
+        created_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Created At
+        updated_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Updated At
+      type: object
+      required:
+      - id
+      title: ContentMediaOut
+    ContentMediaUpdate:
+      properties:
+        media_type:
+          anyOf:
+          - type: string
+            enum:
+            - audio
+            - video
+          - type: 'null'
+          title: Media Type
+          default: audio
+        source:
+          anyOf:
+          - type: string
+            enum:
+            - upload
+            - external
+          - type: 'null'
+          title: Source
+          default: upload
+        media_file:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Media File
+        external_url:
+          anyOf:
+          - type: string
+            maxLength: 2083
+            minLength: 1
+            format: uri
+          - type: 'null'
+          title: External Url
+        media_provider:
+          anyOf:
+          - type: string
+            enum:
+            - team
+            - youtube
+          - type: 'null'
+          title: Media Provider
+          default: team
+      type: object
+      title: ContentMediaUpdate
+    ContentOut:
+      properties:
+        title:
+          anyOf:
+          - type: string
+            maxLength: 255
+            minLength: 1
+          - type: 'null'
+          title: Title
+        description:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Description
+        language:
+          anyOf:
+          - type: string
+            maxLength: 32
+          - type: 'null'
+          title: Language
+        duration:
+          anyOf:
+          - type: integer
+            minimum: 0
+          - type: 'null'
+          title: Duration
+        publication_date:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+          title: Publication Date
+        status:
+          anyOf:
+          - type: string
+            enum:
+            - draft
+            - ready
+            - published
+          - type: 'null'
+          title: Status
+          default: draft
+        categories:
+          anyOf:
+          - items:
+              type: string
+            type: array
+          - type: 'null'
           title: Categories
           default: []
         id:
@@ -1296,24 +1405,75 @@ components:
           format: uuid
           title: Id
         created_at:
-          type: string
-          format: date-time
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
           title: Created At
         updated_at:
-          type: string
-          format: date-time
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
           title: Updated At
         media:
-          "$ref": "#/components/schemas/ContentMediaOut"
+          anyOf:
+          - "$ref": "#/components/schemas/ContentMediaOut"
+          - type: 'null'
       type: object
       required:
-      - title
       - id
-      - created_at
-      - updated_at
       title: ContentOut
     ContentUpdate:
-      properties: {}
+      properties:
+        title:
+          anyOf:
+          - type: string
+            maxLength: 255
+            minLength: 1
+          - type: 'null'
+          title: Title
+        description:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Description
+        language:
+          anyOf:
+          - type: string
+            maxLength: 32
+          - type: 'null'
+          title: Language
+        duration:
+          anyOf:
+          - type: integer
+            minimum: 0
+          - type: 'null'
+          title: Duration
+        publication_date:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+          title: Publication Date
+        status:
+          anyOf:
+          - type: string
+            enum:
+            - draft
+            - ready
+            - published
+          - type: 'null'
+          title: Status
+          default: draft
+        categories:
+          anyOf:
+          - items:
+              type: string
+            type: array
+          - type: 'null'
+          title: Categories
+          default: []
       type: object
       title: ContentUpdate
       example:
